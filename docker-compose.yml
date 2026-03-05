@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ai-coding-service:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+    env_file:
+      - .env
+    volumes:
+      - ./app:/app/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/odata/ai_srv"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
